@@ -41,7 +41,7 @@ function render(){
   $('source-index').textContent=`約 ${source.shown}`; $('target-index').textContent=`約 ${target.shown}`;
   $('critical-angle').textContent=outcome.critical===null?'不適用':neat(outcome.critical);
   $('critical-button').hidden=outcome.critical===null;
-  $('slider-value').textContent=neat(angle); slider.value=angle; angleInput.value=Number(angle.toFixed(1));
+  slider.value=angle; angleInput.value=Number(angle.toFixed(1));
   $('drag-handle').setAttribute('transform',`translate(${start.x.toFixed(2)} ${start.y.toFixed(2)})`);
   $('drag-handle').setAttribute('aria-valuenow',angle.toFixed(1));
   line('incident-ray',start,origin);arrow('incident-arrow',start,origin);arc('incident-arc',angle,false);
@@ -72,10 +72,9 @@ function render(){
   $('comparison-body').replaceChildren(...media.map(m=>{
     const row=document.createElement('tr');if(m.id===target.id)row.className='active';
     const r=result(source.n,m.n,angle);
-    const values=[m.name,m.shown,r.kind==='tir'?'全內反射':r.kind==='critical'?'沿分界面':neat(r.angle),r.kind==='tir'?'—':neat(Math.abs(angle-r.angle))];
+    const values=[m.name,m.shown,r.kind==='tir'?'全內反射':r.kind==='critical'?'沿分界面':neat(r.angle)];
     for(const value of values){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}return row;
   }));
-  $('comparison-note').textContent='偏折角度＝入射角與折射角的差；全內反射時沒有折射角。空氣與真空的差異很小，圖像可能難以分辨。';
 }
 sourceSelect.addEventListener('change',render);targetSelect.addEventListener('change',render);
 slider.addEventListener('input',()=>{angle=Number(slider.value);render();});
