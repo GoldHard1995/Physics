@@ -3,3 +3,4 @@
 .controls > .panel { min-width: 0; }
 svg [hidden] { display: none; }
 #diagram, #diagram * { user-select: none; -webkit-user-select: none; }
+.angle-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-weight:900}.angle-entry span{display:flex;align-items:center;gap:5px}.angle-entry input{width:100px;min-height:44px;padding:6px 9px;border:3px solid #233a2d;background:#fffaf0;color:#263b35;font-weight:900;text-align:right}
