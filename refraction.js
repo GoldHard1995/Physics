@@ -69,12 +69,6 @@ function render(){
     if((source.id==='air'&&target.id==='vacuum')||(source.id==='vacuum'&&target.id==='air')) conclusion+=' 空氣和真空的折射率極接近，圖上可能幾乎看不出偏折。';
     $('conclusion').textContent=conclusion;
   }
-  $('comparison-body').replaceChildren(...media.map(m=>{
-    const row=document.createElement('tr');if(m.id===target.id)row.className='active';
-    const r=result(source.n,m.n,angle);
-    const values=[m.name,m.shown,r.kind==='tir'?'—':neat(r.angle)];
-    for(const value of values){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}return row;
-  }));
 }
 sourceSelect.addEventListener('change',render);targetSelect.addEventListener('change',render);
 slider.addEventListener('input',()=>{angle=Number(slider.value);render();});
