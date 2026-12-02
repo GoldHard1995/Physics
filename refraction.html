@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#203529">
   <title>光的折射實驗｜方塊光學實驗室</title>
-  <link rel="stylesheet" href="refraction.css?v=4">
+  <link rel="stylesheet" href="refraction.css?v=5">
 </head>
 <body>
   <main class="page">
@@ -33,7 +33,7 @@
             <circle r="25" fill="transparent"/><rect x="-11" y="-11" width="22" height="22" fill="#e98936" stroke="#743b1c" stroke-width="3"/>
           </g>
         </svg>
-        <p class="stage-hint">拖動橙色方塊或調整滑桿。角度都從虛線法線量度。</p>
+        <p class="stage-hint">拖動橙色方塊、調整滑桿或直接輸入角度。角度都從虛線法線量度。</p>
       </div>
     </section>
     <section class="controls" aria-label="實驗控制台">
@@ -42,6 +42,7 @@
           <div class="selectors"><label>入射介質<select id="source-medium"></select></label><label>目的介質<select id="target-medium"></select></label></div>
           <label class="slider-label" for="angle-slider">入射角 <strong id="slider-value">45°</strong></label>
           <input id="angle-slider" type="range" min="0" max="90" step="0.1" value="45">
+          <label class="angle-entry" for="angle-input">直接輸入入射角 <span><input id="angle-input" type="number" min="0" max="90" step="0.1" inputmode="decimal" value="45">°</span></label>
           <button id="critical-button" type="button" hidden>設為臨界角</button>
           <div class="readouts"><div>入射折射率 <strong id="source-index"></strong></div><div>目的折射率 <strong id="target-index"></strong></div><div>折射角 <strong id="output-angle"></strong></div><div>臨界角 <strong id="critical-angle"></strong></div></div>
           <p id="conclusion" class="conclusion" role="status" aria-live="polite"></p>
@@ -57,6 +58,6 @@
     </section>
     <footer>方塊光學實驗室 · 光的折射</footer>
   </main>
-  <script src="refraction.js?v=4"></script>
+  <script src="refraction.js?v=5"></script>
 </body>
 </html>
