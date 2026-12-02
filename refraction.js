@@ -72,7 +72,7 @@ function render(){
   $('comparison-body').replaceChildren(...media.map(m=>{
     const row=document.createElement('tr');if(m.id===target.id)row.className='active';
     const r=result(source.n,m.n,angle);
-    const values=[m.name,m.shown,r.kind==='tir'?'全內反射':r.kind==='critical'?'沿分界面':neat(r.angle)];
+    const values=[m.name,m.shown,r.kind==='tir'?'—':neat(r.angle)];
     for(const value of values){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}return row;
   }));
 }
