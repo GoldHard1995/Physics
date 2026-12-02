@@ -6,7 +6,7 @@ const media = [
   {id:'diamond',name:'鑽石',n:2.419,shown:'2.42'}
 ];
 const $ = id => document.getElementById(id);
-const sourceSelect=$('source-medium'), targetSelect=$('target-medium'), slider=$('angle-slider');
+const sourceSelect=$('source-medium'), targetSelect=$('target-medium'), slider=$('angle-slider'), angleInput=$('angle-input');
 for(const select of [sourceSelect,targetSelect]) for(const medium of media){
   const option=document.createElement('option'); option.value=medium.id; option.textContent=`${medium.name}（約 ${medium.shown}）`; select.append(option);
 }
@@ -41,7 +41,7 @@ function render(){
   $('source-index').textContent=`約 ${source.shown}`; $('target-index').textContent=`約 ${target.shown}`;
   $('critical-angle').textContent=outcome.critical===null?'不適用':neat(outcome.critical);
   $('critical-button').hidden=outcome.critical===null;
-  $('slider-value').textContent=neat(angle); slider.value=angle;
+  $('slider-value').textContent=neat(angle); slider.value=angle; angleInput.value=Number(angle.toFixed(1));
   $('drag-handle').setAttribute('transform',`translate(${start.x.toFixed(2)} ${start.y.toFixed(2)})`);
   $('drag-handle').setAttribute('aria-valuenow',angle.toFixed(1));
   line('incident-ray',start,origin);arrow('incident-arrow',start,origin);arc('incident-arc',angle,false);
@@ -79,6 +79,11 @@ function render(){
 }
 sourceSelect.addEventListener('change',render);targetSelect.addEventListener('change',render);
 slider.addEventListener('input',()=>{angle=Number(slider.value);render();});
+angleInput.addEventListener('change',()=>{
+  const value=Number(angleInput.value);
+  if(angleInput.value.trim()!=='' && Number.isFinite(value)) angle=Math.round(Math.max(0,Math.min(90,value))*10)/10;
+  render();
+});
 $('critical-button').addEventListener('click',()=>{const a=media.find(m=>m.id===sourceSelect.value),b=media.find(m=>m.id===targetSelect.value);angle=deg(Math.asin(b.n/a.n));render();});
 const svg=$('diagram'),handle=$('drag-handle');let dragging=false;
 function updateFromPointer(event){
